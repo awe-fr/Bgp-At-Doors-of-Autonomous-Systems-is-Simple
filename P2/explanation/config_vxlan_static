@@ -1,0 +1,45 @@
+R-1
+ip addr add 10.0.0.1/24 dev eth0 
+#assign the router 1 ip
+
+R-2
+ip addr add 10.0.0.2/24 dev eth0 
+#assign the router 2 ip
+
+--------------------------------------------------------
+R-1 
+ip link add vxlan10 type vxlan id 10 remote 10.0.0.2 dstport 4789 dev eth0
+ip link set vxlan10 up
+#create and active the vxlan tunnel to R-2
+
+
+ip link add br0 type bridge
+ip link set br0 up
+#create and active the bridge
+
+ip link set vxlan10 master br0
+ip link set eth1 master br0
+#link the bridge to the vxlan and the host
+
+R-2
+ip link add vxlan10 type vxlan id 10 remote 10.0.0.1 dstport 4789 dev eth0
+ip link set vxlan10 up
+#create and active the vxlan tunnel to R-1
+
+
+ip link add br0 type bridge
+ip link set br0 up
+#create and active the bridge
+
+ip link set vxlan10 master br0
+ip link set eth1 master br0
+#link the bridge to the vxlan and the host
+
+--------------------------------------------------------
+H-1
+ip addr add 192.168.10.1/24 dev eth0
+#give a private ip
+
+H-2
+ip addr add 192.168.10.2/24 dev eth0
+#give a private ip

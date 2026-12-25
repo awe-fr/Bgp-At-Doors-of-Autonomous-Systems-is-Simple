@@ -1,0 +1,44 @@
+R1
+vtysh
+configure terminal
+ router bgp 65001
+  bgp router-id 10.255.0.1
+  neighbor 10.255.0.2 remote-as 65001
+  neighbor 10.255.0.2 update-source lo
+  neighbor 10.255.0.3 remote-as 65001
+  neighbor 10.255.0.3 update-source lo
+  neighbor 10.255.0.4 remote-as 65001
+  neighbor 10.255.0.4 update-source lo
+  !
+  address-family l2vpn evpn
+   neighbor 10.255.0.2 activate
+   neighbor 10.255.0.2 route-reflector-client
+   neighbor 10.255.0.3 activate
+   neighbor 10.255.0.3 route-reflector-client
+   neighbor 10.255.0.4 activate
+   neighbor 10.255.0.4 route-reflector-client
+  exit-address-family
+exit
+end
+write memory
+#configure the RR router of bgp
+#add the leaf and tell to send packet with the loopback
+#activate evpn and RR on the leaf 
+
+R2 - R4
+vtysh
+configure terminal
+ router bgp 65001
+  bgp router-id 10.255.0.X
+  neighbor 10.255.0.1 remote-as 65001
+  neighbor 10.255.0.1 update-source lo
+  !
+  address-family l2vpn evpn
+   neighbor 10.255.0.1 activate
+  exit-address-family
+exit
+end
+write memory
+#configure the leaf
+#add the RR loopback and tell to send packet with the loopback
+#add the RR loopback to evpn

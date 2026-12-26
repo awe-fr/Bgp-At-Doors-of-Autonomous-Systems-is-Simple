@@ -1,0 +1,27 @@
+R2 - R4
+ip link add vxlan10 type vxlan id 10 dstport 4789 local 10.255.0.X nolearning
+ip link set vxlan10 up
+
+ip link add br0 type bridge
+ip link set br0 up
+
+ip link set vxlan10 master br0
+ip link set eth0 master br0
+#create and setup the vxlan and the bridge
+
+-----------------------------------------------------------------------------
+R2 - R4
+vtysh
+configure terminal
+ router bgp 65001
+  address-family l2vpn evpn
+   advertise-all-vni
+  exit-address-family
+exit
+end
+write memory
+#tell to evpn to look up for all the vxlan
+-----------------------------------------------------------------------------
+H1 - H3
+ip addr add 192.168.0.X dev eth0
+#give the host an ip

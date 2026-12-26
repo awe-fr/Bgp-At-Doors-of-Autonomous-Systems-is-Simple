@@ -19,52 +19,18 @@ end
 write memory
 #config ospf
 
-R2
-ip addr add 10.0.1.2/30 dev eth1
+R2 - R4
+ip addr add 10.0.X.2/30 dev eth1
 #add an ip to every interface
 
-ip addr add 10.255.0.2/32 dev lo
+ip addr add 10.255.0.X/32 dev lo
 #add an ip to the loopback
 
 vtysh
 configure terminal
  router ospf
-  network 10.0.1.0/30 area 0
-  network 10.255.0.2/32 area 0
-exit
-end
-write memory
-#config ospf
-
-R3
-ip addr add 10.0.2.2/30 dev eth1
-#add an ip to every interface
-
-ip addr add 10.255.0.3/32 dev lo
-#add an ip to the loopback
-
-vtysh
-configure terminal
- router ospf
-  network 10.0.2.0/30 area 0
-  network 10.255.0.3/32 area 0
-exit
-end
-write memory
-#config ospf
-
-R4
-ip addr add 10.0.3.2/30 dev eth1
-#add an ip to every interface
-
-ip addr add 10.255.0.4/32 dev lo
-#add an ip to the loopback
-
-vtysh
-configure terminal
- router ospf
-  network 10.0.3.0/30 area 0
-  network 10.255.0.4/32 area 0
+  network 10.0.X.0/30 area 0
+  network 10.255.0.X/32 area 0
 exit
 end
 write memory
